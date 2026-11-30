@@ -3,7 +3,7 @@
   "fingerprintVersion": 2,
   "monitoringState": "ACTIVE_WITH_SOURCE_ERRORS",
   "schedule": "Daily via GitHub Actions",
-  "lastMonitorRun": "2026-11-25T17:57:06.422Z",
+  "lastMonitorRun": "2026-11-30T20:12:32.864Z",
   "sourceCount": 21,
   "reviewRequiredCount": 15,
   "sources": [
@@ -19,17 +19,17 @@
       "state": "CHANGED_REVIEW_REQUIRED",
       "httpStatus": 200,
       "contentType": "text/html; charset=utf-8",
-      "etag": "\"1795627856-gzip\"",
-      "lastModified": "Wed, 25 Nov 2026 17:30:56 GMT",
+      "etag": "\"1796069169-gzip\"",
+      "lastModified": "Mon, 30 Nov 2026 20:06:09 GMT",
       "contentLength": 200330,
       "pageTitle": "Medicaid NCCI Policy Manual | CMS",
       "hash": "13df1c1b04e8d85d3b9c856087ef6dfb81158cbdceac937ec795264e5065837a",
       "previousHash": "8da546f4aea629b28bd520b149c9e7e816473a43af1753cab1d6618d3cc9430f",
-      "changed": true,
+      "changed": false,
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-11-25T17:57:06.422Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -44,17 +44,17 @@
       "state": "CHANGED_REVIEW_REQUIRED",
       "httpStatus": 200,
       "contentType": "text/html; charset=utf-8",
-      "etag": "\"1795627454-gzip\"",
-      "lastModified": "Wed, 25 Nov 2026 17:24:14 GMT",
+      "etag": "\"1796069051-gzip\"",
+      "lastModified": "Mon, 30 Nov 2026 20:04:11 GMT",
       "contentLength": 198636,
       "pageTitle": "Medicaid NCCI Edit Files | CMS",
       "hash": "aba1448150e552ea587871550eb0f455ece13c9f8ac0659c39bf87a81e00cfda",
       "previousHash": "b7441040f2ece1101b61249a085f4005b8f282abfa5701084eebe48b37b152af",
-      "changed": true,
+      "changed": false,
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-11-25T17:57:06.422Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-10-30T14:05:44.701Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -104,7 +104,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-10-31T13:38:17.627Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -121,7 +121,7 @@
       "contentType": "text/html; charset=utf-8",
       "etag": null,
       "lastModified": null,
-      "contentLength": 21472,
+      "contentLength": 21471,
       "pageTitle": "eMedNY : Provider Manuals : Information For All Providers",
       "hash": "4f9b0f95a040976e16a5eee1c395a8b41b7d41dd81f34f30dbab4a05ba61a090",
       "previousHash": "048a08e232ce010b8c2abcf4c1365cf609f1d38fe75101ea0111d50c62f58799",
@@ -129,7 +129,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-09-22T12:36:06.024Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -145,7 +145,7 @@
       "httpStatus": 200,
       "contentType": "text/html; charset=UTF-8",
       "etag": null,
-      "lastModified": "Wed, 25 Nov 2026 17:57:07 GMT",
+      "lastModified": "Mon, 30 Nov 2026 16:50:15 GMT",
       "contentLength": 33613,
       "pageTitle": "Reimbursement policies | Anthem Blue Cross and Blue Shield of New York",
       "hash": "41af29e88b1ba6be09c78c3ae8bf020ac7a4aca4969c3489e5bd51bde5b65b31",
@@ -154,7 +154,7 @@
       "reviewRequired": false,
       "firstFingerprint": false,
       "lastChangedAt": null,
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -170,7 +170,7 @@
       "httpStatus": 200,
       "contentType": "text/html; charset=UTF-8",
       "etag": null,
-      "lastModified": "Tue, 24 Nov 2026 18:52:08 GMT",
+      "lastModified": "Mon, 30 Nov 2026 18:19:36 GMT",
       "contentLength": 41229,
       "pageTitle": "Manuals, policies & guidelines | Anthem Blue Cross and Blue Shield of New York",
       "hash": "36b15049a5e6987bfa6a0368b3c8bf4183809fc2f0f79825cca06d3a3fe87d7b",
@@ -179,7 +179,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-10-17T11:35:30.639Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -204,7 +204,7 @@
       "reviewRequired": false,
       "firstFingerprint": false,
       "lastChangedAt": null,
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -229,7 +229,7 @@
       "reviewRequired": false,
       "firstFingerprint": false,
       "lastChangedAt": null,
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -244,17 +244,17 @@
       "state": "CHANGED_REVIEW_REQUIRED",
       "httpStatus": 200,
       "contentType": "text/html;charset=utf-8",
-      "etag": "W/\"30e59-6611d8e4d8494-gzip\"",
-      "lastModified": "Wed, 25 Nov 2026 17:57:09 GMT",
-      "contentLength": 200281,
+      "etag": "\"30b22-66183f768558a-gzip\"",
+      "lastModified": "Mon, 30 Nov 2026 20:07:59 GMT",
+      "contentLength": 199458,
       "pageTitle": "Reimbursement Policies for Community Plan | UHCprovider.com",
-      "hash": "437f5cdc9e1153014d7eddb958df75e355cd8264752d57b4a90ed20d8c6e5c39",
-      "previousHash": "5ec2d06a92579a5b10baac4fb5a7101e1b150c95a257bd1ef7a2f41a190ebd07",
-      "changed": false,
+      "hash": "cff341a2ef7ec6f5b26fb324997a923e8d3babdaaab6f87cc987b04dffbce61f",
+      "previousHash": "437f5cdc9e1153014d7eddb958df75e355cd8264752d57b4a90ed20d8c6e5c39",
+      "changed": true,
       "reviewRequired": true,
       "firstFingerprint": false,
-      "lastChangedAt": "2026-11-24T18:52:05.886Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastChangedAt": "2026-11-30T20:12:32.864Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -269,9 +269,9 @@
       "state": "CHANGED_REVIEW_REQUIRED",
       "httpStatus": 200,
       "contentType": "text/html;charset=utf-8",
-      "etag": "\"2535a-6611d4a7343e3-gzip\"",
-      "lastModified": "Wed, 25 Nov 2026 17:38:11 GMT",
-      "contentLength": 157850,
+      "etag": "\"2535a-661787ada81d5-gzip\"",
+      "lastModified": "Mon, 30 Nov 2026 06:25:45 GMT",
+      "contentLength": 157847,
       "pageTitle": "OfficeLink Updates Newsletter Archive | Aetna",
       "hash": "1a6edcde7638a3e65b250c5df66a54a8285dc58cab0b1605b40863760425da7c",
       "previousHash": "21956fa5a5d82b47d4a4b72d303cb47bbcee0d097bc4da37abc2967e219c1398",
@@ -279,7 +279,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-11-24T18:52:05.886Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -296,7 +296,7 @@
       "contentType": "text/html; charset=utf-8",
       "etag": null,
       "lastModified": null,
-      "contentLength": 105952,
+      "contentLength": 105954,
       "pageTitle": "Provider Policies | Fidelis Care",
       "hash": "05975b30b278b333decc0c6a0be2564ccb27d49f0677b25dfcce82fa0b30e811",
       "previousHash": "80f60a07c330059f17c4cde84448400f75f334d771822cac11b9f5262aede7ab",
@@ -304,7 +304,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-11-19T16:31:58.819Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -329,7 +329,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-09-30T13:41:03.253Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": "HTTP 404",
       "attemptedUrls": [
         "https://www.molinahealthcare.com/providers/ny/medicaid/policies/payment.aspx"
@@ -357,7 +357,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-10-13T15:01:43.561Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -373,7 +373,7 @@
       "httpStatus": 200,
       "contentType": "text/html; charset=utf-8",
       "etag": null,
-      "lastModified": "Wed, 25 Nov 2026 15:18:17 GMT",
+      "lastModified": "Mon, 30 Nov 2026 20:12:37 GMT",
       "contentLength": 114715,
       "pageTitle": "Health Insurance Consumer and Provider Rights and Responsibilities | Department of Financial Services",
       "hash": "48bb64e52a2d0ac35bd6aca4a8ab2811dd5a218a44d74f6078dddf128c651ca3",
@@ -382,7 +382,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-11-11T15:09:22.616Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -407,7 +407,7 @@
       "reviewRequired": false,
       "firstFingerprint": false,
       "lastChangedAt": null,
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -422,17 +422,17 @@
       "state": "CHANGED_REVIEW_REQUIRED",
       "httpStatus": 200,
       "contentType": "text/html; charset=utf-8",
-      "etag": "\"1795629211-gzip\"",
-      "lastModified": "Wed, 25 Nov 2026 17:53:31 GMT",
+      "etag": "\"1796069557-gzip\"",
+      "lastModified": "Mon, 30 Nov 2026 20:12:37 GMT",
       "contentLength": 193695,
       "pageTitle": "Medicaid NCCI Technical Guidance Manual | CMS",
       "hash": "b1338914659b9f10d5d1e24dd5aac26911c2b3351fd5e6f80f9c3861b00264c2",
       "previousHash": "bda14fcf99e83a79b1d7f3cef568d584f7102f4dac9a93f41a3ee0e1d4f1e68b",
-      "changed": true,
+      "changed": false,
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-11-25T17:57:06.422Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -449,7 +449,7 @@
       "contentType": "text/html; charset=utf-8",
       "etag": null,
       "lastModified": null,
-      "contentLength": 18305,
+      "contentLength": 18304,
       "pageTitle": "eMedNY : Provider Manuals : Licensed Mental Health Counselor (LMHC) and Licensed Marriage and Family Therapist (LMFT)",
       "hash": "3636dac52e4090bc1ea18951f2f2b9e8717d6328b6ceb652d356756dfc99346f",
       "previousHash": "6e425b5424d32d8f05b6ce69397850d55cce22597013ee5e55f799b8f22ea7b7",
@@ -457,7 +457,7 @@
       "reviewRequired": true,
       "firstFingerprint": false,
       "lastChangedAt": "2026-09-22T12:36:06.024Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -473,7 +473,7 @@
       "httpStatus": 200,
       "contentType": "text/html; charset=UTF-8",
       "etag": null,
-      "lastModified": "Tue, 24 Nov 2026 18:14:22 GMT",
+      "lastModified": "Mon, 30 Nov 2026 17:26:27 GMT",
       "contentLength": 34486,
       "pageTitle": "Claims submissions and disputes | Anthem Blue Cross and Blue Shield of New York",
       "hash": "d1227ae951481be87a9bb952a1acda94e6a4f6ba2404ba590fc8737c9387161e",
@@ -482,7 +482,7 @@
       "reviewRequired": false,
       "firstFingerprint": false,
       "lastChangedAt": null,
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -497,17 +497,17 @@
       "state": "CHANGED_REVIEW_REQUIRED",
       "httpStatus": 200,
       "contentType": "text/html;charset=utf-8",
-      "etag": "W/\"2d881-6611d8092b2fb-gzip\"",
-      "lastModified": "Wed, 25 Nov 2026 17:53:19 GMT",
-      "contentLength": 186497,
+      "etag": "W/\"2d57c-66183fe648eb8-gzip\"",
+      "lastModified": "Mon, 30 Nov 2026 20:09:56 GMT",
+      "contentLength": 185724,
       "pageTitle": "Reimbursement Policies for UnitedHealthcare Commercial Plans | UHCprovider.com",
-      "hash": "035ae2f29ffd5f83b123479bb3fc938c984ae2b3363fab2077a187e463b0c36b",
-      "previousHash": "ea68dd70ffa814436aacce79a5a4bb5f015e392e9869ad201e909395034c4333",
-      "changed": false,
+      "hash": "e525b73afaa93bf05d7fe8bdd59d6897008d98fd39f099b3ce83c5655077e581",
+      "previousHash": "035ae2f29ffd5f83b123479bb3fc938c984ae2b3363fab2077a187e463b0c36b",
+      "changed": true,
       "reviewRequired": true,
       "firstFingerprint": false,
-      "lastChangedAt": "2026-11-02T17:02:22.969Z",
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastChangedAt": "2026-11-30T20:12:32.864Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     },
     {
@@ -532,7 +532,7 @@
       "reviewRequired": false,
       "firstFingerprint": false,
       "lastChangedAt": null,
-      "lastObservedAt": "2026-11-25T17:57:06.422Z",
+      "lastObservedAt": "2026-11-30T20:12:32.864Z",
       "error": null
     }
   ]
