@@ -207,3 +207,7 @@ a{color:inherit}
 .resource-card b{font-size:11px;color:var(--brand-orange-deep)}
 @media(max-width:960px){.seo-hero-grid,.seo-main{grid-template-columns:1fr}.seo-aside{position:static}.resource-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.seo-hero{padding:50px 0 42px}.seo-hero h1{font-size:43px}.seo-card-grid,.resource-grid{grid-template-columns:1fr}.seo-main{padding:52px 0 62px;gap:34px}.seo-content section{padding-bottom:38px;margin-bottom:38px}}
+
+/* Explicit block labels keep monetary figures and descriptors visually separate. */
+.m-price>strong,.m-price>small,.m-case-top strong,.m-proof small,.m-proof strong{display:block}
+.m-price>strong{line-height:1.15;margin:10px 0 7px}.m-price>small{line-height:1.45;margin-bottom:5px}.m-case-top strong{margin-top:5px;line-height:1.35}.m-proof strong{line-height:1.2;margin:7px 0 4px}
