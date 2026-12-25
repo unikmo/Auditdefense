@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/provider.css">
 </head>
 <body class="provider-body">
-<div class="demo-banner"><span class="demo-dot"></span><strong>Secure case setup</strong><span>Do not enter patient names, DOBs, member IDs, full claim IDs or other PHI in this version.</span></div>
+<div class="demo-banner"><span class="demo-dot"></span><strong>Reference-based case setup</strong><span>Do not enter patient names, DOBs, member IDs, full claim IDs or other PHI in this version.</span></div>
 <main class="provider-shell">
   <aside class="provider-aside">
     <a class="provider-brand" href="/provider"><span class="brand-mark">⚖</span><span><b>Heaude</b><small>Provider Onboarding</small></span></a>
@@ -28,13 +28,13 @@
       <li><b>5</b><span><strong>Counsel</strong><small>Choose or invite</small></span></li>
       <li><b>6</b><span><strong>Review</strong><small>Create workspace</small></span></li>
     </ol>
-    <div class="provider-boundary"><b>Privacy boundary</b><span>Secure document upload is not yet available. Enter business-level case information and source-location references only.</span></div>
+    <div class="provider-boundary"><b>Privacy boundary</b><span>Your original records stay in your authorized storage. Heaude organizes de-identified case information and reference pointers; never upload or enter PHI.</span></div>
   </aside>
 
   <section class="provider-main">
     <header class="provider-top">
       <a href="/">← Back to Heaude</a>
-      <div id="providerAuthState" class="provider-auth-state">Checking account access…</div>
+      <div id="providerAuthState" class="provider-auth-state">Checking account access…</div><p id="triageHandoff" class="provider-inline-status" hidden>Audit triage details carried over. Confirm them against the notice before proceeding.</p>
     </header>
 
     <div class="provider-panel" id="onboardingPanel">
@@ -92,7 +92,7 @@
 <label><input type="checkbox" name="issueCategory" value="Credentialing / network"><span>Credentialing / network</span></label>
 <label><input type="checkbox" name="issueCategory" value="Coding / NCCI"><span>Coding / NCCI</span></label>
 </div><small>Select categories only. Free-text clinical or patient details are not collected here.</small></div>
-          <div class="provider-file-boundary"><strong>Documents</strong><span>Secure file upload is not available yet. Identify where supporting records are maintained; keep source files outside Heaude for now.</span></div>
+          <div class="provider-file-boundary"><strong>Documents</strong><span>Your documents stay where they are. Link supporting records by de-identified source reference, document type and version. Keep the original files in your authorized storage.</span></div>
         </section>
 
         <section class="provider-step" data-step="3">
@@ -168,7 +168,7 @@
         <a class="secondary-btn" href="/attorney/demo">Open attorney workspace</a>
         <button class="secondary-btn" type="button" id="restartProviderOnboarding">Start another case</button>
       </div>
-      <small class="provider-complete-foot">The case workspace currently opens a redacted sample. Your case setup remains available on this device; secure document upload is not available in this version.</small>
+      <small class="provider-complete-foot">The case workspace currently opens a redacted sample. Your case setup remains available on this device; source documents remain in your own authorized storage.</small>
     </section>
   </section>
 </main>
@@ -176,6 +176,7 @@
 <script src="/firebase-client.js"></script>
 <script src="/pricing.js"></script>
 <script src="/engagement-workflow.js"></script>
+<script src="/triage-engine.js"></script>
 <script src="/provider.js"></script>
 </body>
 </html>

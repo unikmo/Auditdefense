@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f45a1f">
+<meta name="description" content="Free payer audit triage. See an action calendar, records checklist and indicative Heaude case fee using aggregate case-level details only.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Free Audit Triage | Heaude</title>
+<link rel="stylesheet" href="/marketing.css?v=triage1"><link rel="stylesheet" href="/triage.css">
+<script src="/pricing.js" defer></script><script src="/triage-engine.js" defer></script><script src="/triage.js" defer></script>
+</head>
+<body class="marketing-body">
+<header class="m-nav"><a class="m-brand" href="/"><span class="m-mark">⚖</span><span>Heaude<small>Audit-response workspace</small></span></a><nav><a href="/provider">For Providers</a><a href="/attorney">For Attorneys</a><a href="/resources">Resources</a></nav><div class="m-nav-actions"><a class="m-btn ghost" href="/">Back to home</a></div></header>
+<main class="triage-shell">
+  <header class="triage-heading"><span class="m-kicker">FREE AUDIT TRIAGE</span><h1>You received a payer audit. What needs your attention first?</h1><p>Get a case action calendar, records checklist and indicative case fee in minutes. No account or payment required.</p><div class="triage-trust"><span>Private, browser-only calculation</span><span>No documents or patient information</span><span>No credit card</span></div></header>
+  <section class="triage-grid">
+    <form class="triage-card" id="triageForm" autocomplete="off">
+      <h2>Tell us about the notice</h2><p class="triage-muted">Your records stay in your existing authorized storage. This free calculator uses aggregate case-level information only, never patient details, individual service dates, claim identifiers or documents.</p>
+      <div class="triage-fields">
+        <label for="payerType">Payer type<select id="payerType" required><option value="">Select payer type</option></select></label>
+        <label for="auditType">Audit type<select id="auditType" required><option value="">Select audit type</option></select></label>
+        <label for="exposure">Amount asserted by payer ($)<input id="exposure" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" placeholder="e.g. 64733"><small>Leave blank if no amount is known.</small></label>
+        <label for="claimCount">Claims or lines in scope<input id="claimCount" type="number" inputmode="numeric" min="1" max="5000" step="1" placeholder="e.g. 60"><small>Leave blank if count is unknown.</small></label>
+        <label for="deadline">Response date on notice<input id="deadline" type="date"><small>Leave blank if you have not confirmed the date.</small></label>
+        <label for="issue">Main issue<select id="issue" required><option value="">Select primary issue</option></select></label>
+      </div>
+      <div class="triage-checks"><label><input id="multiplePayers" type="checkbox"> More than one payer involved</label><label><input id="unstructuredData" type="checkbox"> Claim data is not in a usable table</label></div>
+      <button class="m-btn primary triage-submit" type="submit">Show my audit triage →</button><p id="formStatus" role="alert" class="triage-error"></p>
+      <noscript><p>Enable JavaScript to use the private browser-only calculator.</p></noscript>
+    </form>
+    <aside class="triage-card triage-intro" id="triageIntro"><span class="m-kicker">WHAT YOU GET</span><h2>Clarity before you commit.</h2><ol><li><strong>See the deadline pressure.</strong><p>Work from the date on your notice, with suggested internal preparation targets.</p></li><li><strong>Know what to gather.</strong><p>Prioritized records for the issue you are facing, ready to discuss with counsel.</p></li><li><strong>Know the case fee.</strong><p>See the existing exposure-based case pricing and whether scope review applies.</p></li></ol><p class="triage-muted">Heaude organizes the facts. It does not determine liability, calculate legal deadlines or predict recoveries.</p></aside>
+    <section class="triage-card triage-results" id="triageResults" hidden aria-live="polite" aria-labelledby="resultHeading">
+      <div class="triage-result-head"><div><span class="m-kicker">YOUR TRIAGE</span><h2 id="resultHeading" tabindex="-1">Your next steps</h2></div><button class="m-btn ghost" type="button" id="editTriage">Edit details</button></div><div id="urgency" class="triage-urgency"></div><p id="recommendation"></p><p class="triage-muted" id="payerNote"></p>
+      <div class="triage-metrics"><div><span>Payer-asserted exposure</span><strong id="assertedTotal"></strong><small>Not a determination of the amount owed.</small></div><div><span>Indicative platform case fee</span><strong id="caseFee"></strong><small id="scopeNote"></small></div></div>
+      <div class="triage-result-columns"><div><h3>Action calendar</h3><p class="triage-muted">The only response date shown is the date you entered. Internal milestones are suggestions, not statutory or contractual deadlines.</p><ol class="triage-calendar" id="calendar"></ol></div>
+      <div><h3>Records to gather for counsel</h3><ul id="checklist" class="triage-list"></ul></div></div>
+      <div class="triage-convert"><h3>Keep the case organized</h3><p>Continue to the existing case setup with your aggregate numbers already filled in. You can review the scope and fee before committing. No payment is taken by this calculator.</p><button class="m-btn primary" id="continueCase" type="button">Continue to case setup →</button><div class="triage-actions"><button type="button" id="downloadCalendar" class="m-btn ghost">Download calendar</button><button type="button" id="printTriage" class="m-btn ghost">Print / save PDF</button></div></div>
+      <p class="triage-muted">Not legal advice. If the response time is unclear or has passed, seek advice promptly from qualified counsel.</p>
+    </section>
+  </section>
+</main>
+<footer class="m-footer"><div class="m-shell m-footer-grid"><div><a class="m-brand" href="/"><span class="m-mark">⚖</span><span>Heaude<small>Audit-response workspace</small></span></a><small>Human review required · Not legal advice</small></div><nav><a href="/">Home</a><a href="/provider">Providers</a><a href="/attorney">Attorneys</a><a href="/resources">Resources</a><a href="/contact">Contact</a></nav></div></footer>
+</body>
+</html>

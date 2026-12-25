@@ -9,7 +9,7 @@ const onboarding=read('provider-onboarding.html');
 for(const label of ['Case home','Add documents','Claim results','Missing proof','Attorney access']){
   if(!html.includes(label))throw new Error(`provider menu missing ${label}`);
 }
-for(const label of ['Reconciled','Possible match—check needed','Not checked yet','Provider cannot supply proof']){
+for(const label of ['Linked for review','Possible match—check needed','Not checked yet','Provider cannot supply proof']){
   if(!html.includes(label))throw new Error(`provider result key missing ${label}`);
 }
 if((html.match(/data-provider-view=/g)||[]).length!==5)throw new Error('provider menu should stay focused at five items');
@@ -20,4 +20,6 @@ if(/equitable estoppel|unjust enrichment|procedural posture|likely outcome/i.tes
 if(app.includes('data-view="policy"')||app.includes('data-view-target="policy"'))throw new Error('policy access remains in the app navigation');
 if(!app.includes('href="/policies"'))throw new Error('app footer is missing public policy access');
 if(!onboarding.includes('href="/provider/workspace"'))throw new Error('onboarding does not enter the provider workspace');
+if(/file\.name|files\[0\]\?\.name/.test(js))throw new Error('Raw local filename must not be retained or repeated');
+if(!html.includes('name="redactedAck"'))throw new Error('De-identification confirmation missing');
 console.log('Provider workspace checks passed.');

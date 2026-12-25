@@ -21,4 +21,6 @@ assert.ok(html.includes('Files selected here remain on this device'),'Local-only
 assert.ok(js.includes('New counsel item in your Heaude workspace.'),'Provider notification copy must omit claim and patient details.');
 assert.ok(!js.toLowerCase().includes('rebuttal not justified'),'Workspace must not make the requested legal conclusion.');
 
+assert.doesNotMatch(js,/file\.name/,'Never retain or repeat original filenames');
+assert.equal((html.match(/name="redactedAck"/g)||[]).length,2,'Provider and counsel each confirm de-identification');
 console.log('Evidence-verification workflow contract tests passed.');

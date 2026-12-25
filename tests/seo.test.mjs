@@ -11,7 +11,7 @@ const indexable=[
   ['behavioral-health-audit-response.html','/behavioral-health-audit-response'],['aba-provider-audit.html','/aba-provider-audit'],
   ['npi-provider-enrollment-audit.html','/npi-provider-enrollment-audit'],['policies.html','/policies']
 ];
-const noindex=['app.html','attorney-workspace.html','provider-onboarding.html','provider-workspace.html','auth.html'];
+const noindex=['app.html','attorney-workspace.html','provider-onboarding.html','provider-workspace.html','auth.html','triage.html'];
 const titles=new Set(),descriptions=new Set();
 const match=(html,re,label,file)=>{const value=html.match(re)?.[1]?.trim();if(!value)throw new Error(`${file}: missing ${label}`);return value};
 
