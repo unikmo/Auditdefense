@@ -42,7 +42,7 @@ const html=fs.readFileSync('public/triage.html','utf8');
 assert.match(html,/connect-src 'none'/);
 assert.match(html,/form-action 'none'/);
 assert.doesNotMatch(html,/type="file"|type="email"|<textarea|action="https/);
-assert.match(html,/Secure document upload is not available/);
+assert.match(html,/records stay in your existing authorized storage/);
 for(const file of ['index.html','provider.html','attorney.html','contact.html']){
  const source=fs.readFileSync('public/'+file,'utf8');assert.doesNotMatch(source,/Do not upload PHI until secure document storage is available/);
 }

@@ -33,7 +33,7 @@ jobs:
       - name: Assert redacted no-PHI pilot boundary
         run: |
           ! grep -q "Do not upload PHI until secure document storage is available" public/index.html
-          grep -q "Secure document upload is not available" public/triage.html
+          grep -q "records stay in your existing authorized storage" public/triage.html
           grep -q "Do not enter patient names" public/provider-onboarding.html
           grep -q "Clarity and control after a payer audit" public/index.html
           grep -q "Stop spending legal hours reconstructing the audit" public/attorney.html
