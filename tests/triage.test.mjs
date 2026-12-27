@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const T=require('../public/triage-engine.js');
+const base={payerType:'Commercial insurance',auditType:'SIU / overpayment demand',issue:'Provider / NPI enrollment',exposure:'100000',claimCount:'60',deadline:'2027-01-15',multiplePayers:false,unstructuredData:false};
+const today='2027-01-01';
+let result=T.calculate(base,today);
+assert.equal(result.scope.amount,999);
+assert.equal(T.calculate({...base,exposure:'100000.01'},today).scope.amount,1499);
+assert.equal(T.calculate({...base,exposure:'250000.01'},today).scope.amount,1999);
+const html=fs.readFileSync('public/triage.html','utf8');
+assert.match(html,/connect-src 'none'/);
+assert.match(html,/HIPAA/);
+assert.match(html,/Business Associate Agreement/);
+assert.match(html,/noindex, nofollow, noarchive/);
+assert.doesNotMatch(html,/type="file"|mailto:|hello@heaude\.com/);
+console.log('Triage privacy, pricing and HIPAA notice checks passed.');

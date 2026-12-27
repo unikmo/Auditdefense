@@ -55,7 +55,7 @@ module.exports = async function handler(req, res) {
   const c = config();
   if (!c.host || !c.user || !c.pass || !emailPattern.test(c.to)) {
     console.error('contact-mail-not-configured');
-    return res.status(503).json({ error: 'Message delivery is temporarily unavailable. Please email us directly.' });
+    return res.status(503).json({ error: 'Message delivery is temporarily unavailable. Please try the contact form again later.' });
   }
 
   try {
@@ -77,6 +77,6 @@ module.exports = async function handler(req, res) {
   } catch (error) {
     const code = error && typeof error.code === 'string' ? error.code : 'UNKNOWN';
     console.error('contact-mail-failed', code);
-    return res.status(502).json({ error: 'Your message could not be sent. Please try again or email us directly.' });
+    return res.status(502).json({ error: 'Your message could not be sent. Please try the contact form again.' });
   }
 };

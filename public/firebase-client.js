@@ -17,6 +17,7 @@ async signIn(email,password){const r=await authSdk.signInWithEmailAndPassword(au
 async sendPasswordReset(email){await authSdk.sendPasswordResetEmail(auth,email);return{email}},
 async refreshUser(){if(!auth.currentUser)return null;await auth.currentUser.reload();return{uid:auth.currentUser.uid,email:auth.currentUser.email,emailVerified:auth.currentUser.emailVerified}},
 async signOut(){await authSdk.signOut(auth)},
+async idToken(){const u=user();return u.getIdToken()},
 async saveSyntheticDemoCase(caseId,payload={}){const u=user();cleanId(caseId,'caseId');await firestoreSdk.setDoc(firestoreSdk.doc(db,'demoCases',caseId),{...payload,ownerUid:u.uid,synthetic:true,updatedAt:now()},{merge:true});return{caseId}},
 async loadSyntheticDemoCase(caseId){user();cleanId(caseId,'caseId');return docData(await firestoreSdk.getDoc(firestoreSdk.doc(db,'demoCases',caseId)))},
 async saveRedactedCase(caseId,payload={}){const u=user();cleanId(caseId,'caseId');if(!Array.isArray(payload.claims))throw new Error('Redacted case requires a claims array.');if(payload.claims.length>100)throw new Error('Free-pilot redacted case is limited to 100 claim lines.');await firestoreSdk.setDoc(firestoreSdk.doc(db,'redactedCases',caseId),{...payload,ownerUid:u.uid,caseType:'redacted-real-case-demo',redacted:true,containsPhi:false,updatedAt:now()},{merge:true});return{caseId}},
