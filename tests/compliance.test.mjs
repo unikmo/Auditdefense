@@ -40,5 +40,10 @@ for (const rule of ['Allow: /$', 'Allow: /provider', 'Allow: /attorneys', 'Allow
 const htaccess = fs.readFileSync(path.join(publicDir, '.htaccess'), 'utf8');
 if (!htaccess.includes('Options -Indexes')) throw new Error('.htaccess missing Options -Indexes');
 if (!htaccess.includes('X-Robots-Tag "noindex, nofollow, noarchive"')) throw new Error('.htaccess missing X-Robots-Tag');
+for (const banned of ['vercel.json', 'firebase.json', 'public/firebase-client.js', 'firestore.rules']) {
+  if (fs.existsSync(path.join(root, banned))) throw new Error(`${banned} must be removed`);
+}
+const pkg = fs.readFileSync(path.join(root, 'package.json'), 'utf8');
+if (/firebase|vercel/i.test(pkg)) throw new Error('package.json still references Firebase or Vercel');
 
 console.log('Compliance, crawler and contact checks passed.');

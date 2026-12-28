@@ -1,34 +1,14 @@
 'use strict';
 
 const Stripe = require('stripe');
-const { sameOrigin, siteUrl, parseJsonBody, bearerToken } = require('./lib/http');
-const { verifyFirebaseUser } = require('./lib/auth');
-const { quoteCase, SUBSCRIPTIONS, checkoutPaymentSettings, membershipFromStripe } = require('./lib/billing');
+const { sameOrigin, siteUrl, parseJsonBody } = require('./lib/http');
+const { currentUser } = require('./lib/auth');
+const { quoteCase, SUBSCRIPTIONS, checkoutPaymentSettings } = require('./lib/billing');
 
 function stripeClient() {
   const key = (process.env.STRIPE_SECRET_KEY || '').trim();
   if (!key) return null;
   return new Stripe(key);
-}
-
-async function membershipForUser(stripe, user) {
-  if (!user) return null;
-  const customers = [];
-  if (user.email) {
-    const listed = await stripe.customers.list({ email: user.email, limit: 10 });
-    customers.push(...listed.data);
-  }
-  const uid = String(user.uid || '').replace(/[^a-zA-Z0-9_-]/g, '');
-  const search = uid ? await stripe.customers.search({ query: `metadata['heaude_uid']:'${uid}'`, limit: 10 }).catch(() => ({ data: [] })) : { data: [] };
-  for (const customer of search.data) {
-    if (!customers.some((item) => item.id === customer.id)) customers.push(customer);
-  }
-  const subscriptions = [];
-  for (const customer of customers) {
-    const listed = await stripe.subscriptions.list({ customer: customer.id, status: 'all', limit: 20 });
-    subscriptions.push(...listed.data);
-  }
-  return membershipFromStripe({ subscriptions });
 }
 
 function lineItem({ priceId, name, amount, recurring }) {
@@ -61,11 +41,7 @@ module.exports = async function handler(req, res) {
   const kind = String(body.kind || '');
   const origin = siteUrl(req);
   const payments = checkoutPaymentSettings();
-  let user = null;
-  const token = bearerToken(req) || (typeof body.idToken === 'string' ? body.idToken : '');
-  if (token) {
-    try { user = await verifyFirebaseUser(token); } catch { return res.status(401).json({ error: 'Sign in is required.' }); }
-  }
+  const user = currentUser(req);
 
   try {
     if (kind === 'subscription') {
@@ -89,7 +65,7 @@ module.exports = async function handler(req, res) {
     }
 
     if (kind === 'case') {
-      const membership = user ? await membershipForUser(stripe, user) : null;
+      const membership = user && typeof req.membershipLookup === 'function' ? req.membershipLookup(user.uid) : null;
       const quote = quoteCase({
         exposure: body.exposure,
         membership,

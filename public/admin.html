@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Heaude admin review</title>
+<link rel="stylesheet" href="/legal.css">
+<style>
+body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;margin:0;background:#f4f8fc;color:#0b1d49}
+main{max-width:960px;margin:40px auto;padding:0 20px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid #e3e8ef;padding:8px 10px;text-align:left;font-size:13px}
+.note{color:#5f5149}
+</style>
+</head>
+<body>
+<main>
+  <h1>Admin review</h1>
+  <p class="note">Authenticated review of triage intake and membership status. Private provider audit files are not published here.</p>
+  <div id="adminStatus">Checking admin access…</div>
+  <section>
+    <h2>Triage cases</h2>
+    <table><thead><tr><th>ID</th><th>Exposure</th><th>Known audit</th><th>Status</th><th>Created</th></tr></thead><tbody id="triageRows"></tbody></table>
+  </section>
+  <section>
+    <h2>Memberships</h2>
+    <table><thead><tr><th>User</th><th>Plan</th><th>Status</th><th>Started</th></tr></thead><tbody id="memberRows"></tbody></table>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

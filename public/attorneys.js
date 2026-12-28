@@ -35,13 +35,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-claim]');i
 $('claimClose').addEventListener('click',closeClaim);
 $('claimModal').addEventListener('click',e=>{if(e.target===$('claimModal'))closeClaim()});
 $('directorySearch').addEventListener('input',render);$('directoryState').addEventListener('change',render);$('directoryParticipation').addEventListener('change',render);
-document.addEventListener('auditdefend:firebase-status',e=>{currentUser=e.detail?.user||null;if($('claimModal').classList.contains('open'))$('claimStatus').textContent=currentUser?'Signed in. Claim requests are reviewed before profile control is granted.':'Sign-in is required to submit a claim request.'});
+document.addEventListener('auditdefend:account-status',e=>{currentUser=e.detail?.user||null;if($('claimModal').classList.contains('open'))$('claimStatus').textContent=currentUser?'Signed in. Claim requests are reviewed before profile control is granted.':'Sign-in is required to submit a claim request.'});
 $('claimForm').addEventListener('submit',async e=>{
  e.preventDefault();const data=draftData();if(!data.confirm)return;
- if(!currentUser||!window.HeaudeFirebaseAPI){localStorage.setItem('auditdefend-directory-claim-draft',JSON.stringify(data));location.href='/auth.html?next='+encodeURIComponent('/attorneys?claim='+data.profileId);return}
+ if(!currentUser||!window.HeaudeAPI){localStorage.setItem('auditdefend-directory-claim-draft',JSON.stringify(data));location.href='/auth.html?next='+encodeURIComponent('/attorneys?claim='+data.profileId);return}
  const btn=$('claimSubmit');btn.disabled=true;
  try{
-   await window.HeaudeFirebaseAPI.submitAttorneyDirectoryClaim(data.profileId,{workEmail:data.workEmail,firmWebsite:data.firmWebsite,jurisdiction:data.jurisdiction,sourceProfile:profiles.find(p=>p.id===data.profileId)?.source||null,redacted:true,containsPhi:false});
+   await window.HeaudeAPI.submitAttorneyDirectoryClaim(data.profileId,{workEmail:data.workEmail,firmWebsite:data.firmWebsite,jurisdiction:data.jurisdiction,sourceProfile:profiles.find(p=>p.id===data.profileId)?.source||null,redacted:true,containsPhi:false});
    $('claimStatus').className='claim-status ok';$('claimStatus').textContent='Claim request submitted. Profile control is not granted until verification is completed.';localStorage.removeItem('auditdefend-directory-claim-draft');
  }catch(err){console.warn(err);$('claimStatus').className='claim-status error';$('claimStatus').textContent='The claim request could not be submitted right now. Please try again later; no profile control has been granted.'}
  finally{btn.disabled=false}
