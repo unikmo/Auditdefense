@@ -182,7 +182,7 @@ document.addEventListener('click',e=>{
 
 document.getElementById('menuBtn')?.addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 document.getElementById('globalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim().toLowerCase();const hit=claims.find(c=>c.id.toLowerCase()===q||c.cpt===q);toast(hit?`${hit.id}: ${transitionLabel(hit)} · ${primaryReason(hit)}`:(q?'No matching redacted claim ID in this demo.':'Enter a claim ID such as CL-004.'))}});
-document.getElementById('auditFile')?.addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileStatus').textContent=f?`${f.name} selected on this device — secure upload is not available.`:'No file selected'});
+document.getElementById('auditFile')?.addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileStatus').textContent=f?'Local file selected — name and contents are not retained.':'No file selected'});
 
 renderDashboardSummary();
 renderFindings();

@@ -55,9 +55,18 @@
   const uid = prefix => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
   const now = () => new Date().toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC',timeZoneName:'short'});
   let state = (() => { try { return {...clone(seed),...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; } catch { return clone(seed); } })();
+  // Earlier demo versions stored original filenames, which can contain identifiers.
+  // Preserve the evidence relationship, not the filename. No file contents are inspected.
+  function stripRawNames(value) {
+    for (const thread of value.threads||[]) for (const doc of thread.evidence||[]) if(doc.fileName) doc.fileName='Local file reference (name not retained)';
+    for (const item of value.attorneyItems||[]) if(item.fileName) item.fileName='Local file reference (name not retained)';
+    return value;
+  }
+  state=stripRawNames(state);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(_){}
   let filter = 'all';
 
-  function save(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
+  function save(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(stripRawNames(state))); }
   function toast(message){ const node=el('toast'); if(!node)return; node.textContent=message; node.classList.add('show'); clearTimeout(window.__evidenceToast); window.__evidenceToast=setTimeout(()=>node.classList.remove('show'),3200); }
   function claim(id){ return caseClaims.find(item=>item.id===id); }
   function versionLabel(value){ return ({current:'Current provider copy','original-submission':'Version originally sent to payer','rebuttal-submission':'Version sent with rebuttal',unknown:'Submission version not yet established'})[value] || value; }
@@ -78,13 +87,13 @@
   function attorneyItemsHtml(thread){
     const items=state.attorneyItems.filter(item=>(item.claimId===thread.claimId||item.claimId==='case-wide')&&(state.role==='attorney'||item.visibility==='shared'));
     if(!items.length) return '<p class="evidence-empty">No attorney item is linked to this claim.</p>';
-    return items.map(item=>`<div class="attorney-item ${item.visibility==='counsel-only'?'private':''}"><b>${esc(item.title)}</b><span>${item.visibility==='counsel-only'?'Counsel only':'Shared with provider'} · ${esc(item.addedAt)}</span><p>${esc(item.body)}</p>${item.fileName?`<small>${esc(item.fileName)} · local filename reference</small>`:''}</div>`).join('');
+    return items.map(item=>`<div class="attorney-item ${item.visibility==='counsel-only'?'private':''}"><b>${esc(item.title)}</b><span>${item.visibility==='counsel-only'?'Counsel only':'Shared with provider'} · ${esc(item.addedAt)}</span><p>${esc(item.body)}</p>${item.fileName?`<small>${esc(item.fileName)} · local document reference</small>`:''}</div>`).join('');
   }
 
   function threadHtml(thread){
     const row=claim(thread.claimId);
     const canReview=state.role==='attorney';
-    return `<article class="evidence-thread" data-thread-id="${esc(thread.id)}"><header><div><span class="thread-id">${esc(thread.id)}</span><h3>${esc(thread.allegation)}</h3><p>${esc(thread.claimId)} · ${row?`${row.year} · CPT ${row.cpt} · ${row.provider}`:'Claim context unavailable'}</p></div><span class="evidence-status status-${esc(thread.status)}">${esc(statusLabels[thread.status])}</span></header><div class="payer-allegation"><b>Payer allegation source</b><span>${esc(thread.payerSource)}</span></div><details open><summary>Provider evidence (${thread.evidence.length})</summary>${evidenceHtml(thread)}</details><details class="attorney-material" ${state.role==='attorney'?'open':''}><summary>Attorney material</summary>${attorneyItemsHtml(thread)}</details><div class="thread-review"><label>Factual comparison status<select data-thread-status="${esc(thread.id)}" ${canReview?'':'disabled'}>${Object.entries(statusLabels).map(([value,label])=>`<option value="${value}" ${thread.status===value?'selected':''}>${esc(label)}</option>`).join('')}</select></label><div><small>Attorney note</small><p>${esc(thread.counselNote||'No attorney note recorded.')}</p><span>${esc(thread.reviewedBy)}</span></div>${canReview?'<button class="secondary-btn" type="button" data-save-thread="'+esc(thread.id)+'">Save attorney disposition</button>':'<span class="provider-review-note">Only counsel can change the comparison status.</span>'}</div></article>`;
+    return `<article class="evidence-thread" data-thread-id="${esc(thread.id)}"><header><div><span class="thread-id">${esc(thread.id)}</span><h3>${esc(thread.allegation)}</h3><p>${esc(thread.claimId)} · ${row?`${row.year} · CPT ${row.cpt} · ${row.provider}`:'Claim context unavailable'}</p></div><span class="evidence-status status-${esc(thread.status)}">${esc(statusLabels[thread.status])}</span></header><div class="payer-allegation"><b>Payer allegation source</b><span>${esc(thread.payerSource)}</span></div><details open><summary>Provider evidence (${thread.evidence.length})</summary>${evidenceHtml(thread)}</details><details class="attorney-material" ${state.role==='attorney'?'open':''}><summary>Attorney material</summary>${attorneyItemsHtml(thread)}</details><div class="thread-review"><label>Factual comparison status<select data-thread-status="${esc(thread.id)}" ${canReview?'':'disabled'}>${Object.entries(statusLabels).map(([value,label])=>`<option value="${value}" ${thread.status===value?'selected':''}>${esc(label)}</option>`).join('')}</select></label>${canReview?`<div><small>Attorney note</small><p>${esc(thread.counselNote||'No attorney note recorded.')}</p><span>${esc(thread.reviewedBy)}</span></div>`:`<div><small>Review status</small><p>${esc(thread.reviewedBy)}</p></div>`}${canReview?'<button class="secondary-btn" type="button" data-save-thread="'+esc(thread.id)+'">Save attorney disposition</button>':'<span class="provider-review-note">Only counsel can change the comparison status.</span>'}</div></article>`;
   }
 
   function renderThreads(){
@@ -96,7 +105,7 @@
     document.querySelectorAll('[data-evidence-role]').forEach(button=>button.classList.toggle('active',button.dataset.evidenceRole===state.role));
     el('providerEvidencePanel').classList.toggle('hidden',state.role!=='provider');
     el('attorneyEvidencePanel').classList.toggle('hidden',state.role!=='attorney');
-    renderThreads(); renderNotifications();
+    renderThreads(); renderNotifications(); renderActivity();
   }
 
   function renderNotifications(){
@@ -107,7 +116,7 @@
   }
 
   function renderActivity(){
-    el('evidenceActivity').innerHTML=state.activity.map(item=>`<div class="activity-row"><span>${esc(item.createdAt)}</span><b>${esc(item.actor)}</b><div><strong>${esc(item.action)}</strong><small>${esc(item.detail)}</small></div></div>`).join('');
+    el('evidenceActivity').innerHTML=state.activity.filter(item=>state.role==='attorney'||item.visibility!=='counsel-only'&&!/counsel-only/i.test(item.action||'')).map(item=>`<div class="activity-row"><span>${esc(item.createdAt)}</span><b>${esc(item.actor)}</b><div><strong>${esc(item.action)}</strong><small>${esc(item.detail)}</small></div></div>`).join('');
   }
 
   function populateClaims(){
@@ -118,24 +127,24 @@
 
   function render(){ renderKpis(); renderRole(); renderActivity(); }
 
-  function addActivity(actor,action,detail){ state.activity.unshift({id:uid('AC'),actor,action,detail,createdAt:now()}); }
-  function fileName(formData){ const file=formData.get('file'); return file instanceof File && file.size>0?file.name:''; }
+  function addActivity(actor,action,detail,visibility='shared'){ state.activity.unshift({id:uid('AC'),actor,action,detail,visibility,createdAt:now()}); }
+  function fileName(formData){ const file=formData.get('file'); return file instanceof File && file.size>0?'Local file reference (name not retained)':''; }
 
   function handleProviderSubmit(event){
-    event.preventDefault(); const data=new FormData(event.currentTarget); const claimId=String(data.get('claimId')); let thread=state.threads.find(item=>item.claimId===claimId);
+    event.preventDefault(); const data=new FormData(event.currentTarget); if(data.get('redactedAck')!=='on')return toast('Confirm that the reference and notes contain no patient identifiers.'); const claimId=String(data.get('claimId')); let thread=state.threads.find(item=>item.claimId===claimId);
     if(!thread){ const row=claim(claimId); thread={id:uid('EV'),claimId,allegation:`Documentation or enrollment finding for ${claimId} requires source comparison.`,payerSource:'Redacted payer worksheet · exact allegation to be indexed',status:'unresolved',evidence:[],counselNote:'',reviewedBy:'Not reviewed'}; state.threads.unshift(thread); if(row?.rebuttal==='A') thread.allegation=`Supported claim ${claimId}: preserve source evidence and payer disposition.`; }
     const docId=uid('DOC'),name=fileName(data);
     thread.evidence.push({id:docId,type:String(data.get('documentType')),location:String(data.get('sourceLocation')),locator:String(data.get('locator')||'Not specified'),versionContext:versionLabel(String(data.get('versionContext'))),fileName:name,addedBy:'Provider',addedAt:now(),note:String(data.get('note')||'')});
     thread.status='unresolved'; thread.reviewedBy='New provider evidence awaiting attorney review';
     state.notifications.unshift({id:uid('NT'),audience:'attorney',title:'Provider added evidence for review',body:`Open ${thread.id} in the secure workspace.`,createdAt:now(),read:false,emailCopy:'New provider evidence is available in your Heaude workspace.'});
-    addActivity('Provider','Added evidence reference',`${thread.id} · ${docId} · ${name?'local filename recorded':'location pointer recorded'}`);
-    save(); event.currentTarget.reset(); el('providerEvidenceFileState').textContent='No file selected · local only'; render(); toast('Redacted evidence reference added. Counsel was notified in the workspace.');
+    addActivity('Provider','Added evidence reference',`${thread.id} · ${docId} · ${name?'local selection referenced':'location pointer recorded'}`);
+    save(); event.currentTarget.reset(); el('providerEvidenceFileState').textContent='No file selected · local only'; render(); toast('Redacted evidence reference added. A sample in-workspace notification was created.');
   }
 
   function handleAttorneySubmit(event){
-    event.preventDefault(); const data=new FormData(event.currentTarget),visibility=String(data.get('visibility')),type=String(data.get('itemType')),item={id:uid('AT'),claimId:String(data.get('claimId')),type,visibility,title:String(data.get('title')),body:String(data.get('body')),fileName:fileName(data),author:'Sample Counsel',addedAt:now()};
+    event.preventDefault(); const data=new FormData(event.currentTarget); if(data.get('redactedAck')!=='on')return toast('Confirm that this item contains no patient identifiers.'); const visibility=String(data.get('visibility')),type=String(data.get('itemType')),item={id:uid('AT'),claimId:String(data.get('claimId')),type,visibility,title:String(data.get('title')),body:String(data.get('body')),fileName:fileName(data),author:'Sample Counsel',addedAt:now()};
     state.attorneyItems.unshift(item);
-    addActivity('Counsel',visibility==='shared'?'Shared attorney item with provider':'Added counsel-only item',`${item.id} · ${item.claimId} · ${item.title}`);
+    addActivity('Counsel',visibility==='shared'?'Shared attorney item with provider':'Added counsel-only item',`${item.id} · ${item.claimId}`,visibility);
     if(visibility==='shared') state.notifications.unshift({id:uid('NT'),audience:'provider',title:type==='request'?'Counsel requested additional evidence':'Counsel shared a new workspace item',body:`Open ${item.claimId==='case-wide'?'the case workspace':item.claimId} to review the new item.`,createdAt:now(),read:false,emailCopy:'New counsel item in your Heaude workspace.'});
     save(); event.currentTarget.reset(); el('attorneyEvidenceFileState').textContent='No file selected · local only'; render(); toast(visibility==='shared'?'Attorney item shared; provider workspace notification created.':'Counsel-only item added.');
   }
@@ -149,8 +158,8 @@
   el('evidenceStatusFilter')?.addEventListener('change',event=>{ filter=event.target.value; renderThreads(); });
   el('providerEvidenceForm')?.addEventListener('submit',handleProviderSubmit);
   el('attorneyEvidenceForm')?.addEventListener('submit',handleAttorneySubmit);
-  el('providerEvidenceForm')?.elements.file.addEventListener('change',event=>{ const file=event.target.files[0]; el('providerEvidenceFileState').textContent=file?`${file.name} selected locally · contents not stored`:'No file selected · local only'; });
-  el('attorneyEvidenceForm')?.elements.file.addEventListener('change',event=>{ const file=event.target.files[0]; el('attorneyEvidenceFileState').textContent=file?`${file.name} selected locally · contents not stored`:'No file selected · local only'; });
+  el('providerEvidenceForm')?.elements.file.addEventListener('change',event=>{ const file=event.target.files[0]; el('providerEvidenceFileState').textContent=file?'Local file selected · name and contents not retained':'No file selected · local only'; });
+  el('attorneyEvidenceForm')?.elements.file.addEventListener('change',event=>{ const file=event.target.files[0]; el('attorneyEvidenceFileState').textContent=file?'Local file selected · name and contents not retained':'No file selected · local only'; });
   el('attorneyItemType')?.addEventListener('change',event=>{ if(event.target.value==='message'||event.target.value==='request') el('attorneyVisibility').value='shared'; });
   el('resetEvidenceDemo')?.addEventListener('click',()=>{ state=clone(seed); filter='all'; el('evidenceStatusFilter').value='all'; save(); render(); toast('Redacted evidence sample reset.'); });
 

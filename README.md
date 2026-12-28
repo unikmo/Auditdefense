@@ -23,4 +23,4 @@ Then open `http://127.0.0.1:39130` or `http://127.0.0.1:39130/auth`.
 
 ## Safety boundary
 
-This product is workflow/evidence-management software, not legal advice. Do not upload PHI during free triage or before a Business Associate Agreement is executed.
+This product is workflow/evidence-management software, not legal advice. Heaude manages the audit, not the patient records. Do not enter patient identifiers or PHI.
