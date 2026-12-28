@@ -77,6 +77,7 @@
             <label>Claim lines / claims in scope<input name="claimCount" id="claimCount" type="number" min="1" max="5000" required placeholder="30"></label>
             <label>Reported exposure ($)<input name="exposure" id="exposure" type="number" min="0" step="0.01" required placeholder="567096.77"></label>
             <label>Response deadline<input name="deadline" type="date" required></label>
+            <label>Date this audit became known<input name="auditKnownAt" id="auditKnownAt" type="date" required></label>
             <label>Current stage<select name="stage"><option>Audit received</option><option>Evidence gathering</option><option>Initial review received</option><option>Rebuttal preparation</option><option>Rebuttal reviewed</option><option>Appeal / escalation</option></select></label>
           </div>
           <div class="provider-complexity-grid">
@@ -104,8 +105,9 @@
             <label class="provider-plan" data-plan-card="priority"><input type="radio" name="plan" value="priority"><span>$100,000.01–$250,000</span><strong>$1,499</strong><small>$449 for an eligible AuditReady member</small></label>
             <label class="provider-plan" data-plan-card="major"><input type="radio" name="plan" value="major"><span>Above $250,000</span><strong>$1,999</strong><small>$599 for an eligible AuditReady member</small></label>
           </div>
-          <label class="provider-membership">AuditReady status<select name="memberStatus" id="memberStatus"><option value="standard">Standard case rate / not enrolled</option><option value="memberNew">Monthly member under 90 days or audit already known — standard case rate</option><option value="member90">Monthly member with 90+ continuous days — member rate</option><option value="annualEligible">Annual member; audit was not known at enrollment — member rate</option></select><small>Eligibility is confirmed before billing. Pre-existing or known audits are not eligible for the member case rate.</small></label>
-          <div class="provider-price-summary"><div><span>Case fee</span><strong id="recommendedPlan">$999 standard case fee</strong></div><div><span>Payment on this screen</span><strong>Not collected</strong></div></div>
+          <label class="provider-membership">AuditReady status<select name="memberStatus" id="memberStatus"><option value="standard">Standard case rate / not enrolled</option><option value="memberNew">Monthly member under 90 days or audit already known — standard case rate</option><option value="member90">Monthly member with 90+ continuous days — member rate</option><option value="annualEligible">Annual member; audit was not known at enrollment — member rate</option></select><small>Displayed status is informational only. The server confirms 90-day continuous membership and blocks member discounts for audits known before membership or during the waiting window.</small></label>
+          <div class="provider-price-summary"><div><span>Case fee</span><strong id="recommendedPlan">$999 standard case fee</strong></div><div><span>Payment</span><strong>USD card or US ACH</strong></div></div>
+          <p><button type="button" class="primary-btn" data-checkout="case">Pay case fee</button></p>
           <div class="provider-scope-note" id="scopeNote"><b>One case means one payer audit or demand</b><span>Associated claim lines, rebuttal submissions and later payer decisions stay in that case. More than 500 claim lines, multiple payers or unstructured data requires a scope review and may require a separate quote.</span></div>
         </section>
 
@@ -173,9 +175,10 @@
   </section>
 </main>
 <div class="toast" id="providerToast" role="status" aria-live="polite"></div>
-<script src="/firebase-client.js"></script>
+<script src="/account-client.js"></script>
 <script src="/pricing.js"></script>
 <script src="/engagement-workflow.js"></script>
 <script src="/provider.js"></script>
+<script src="/checkout.js"></script>
 </body>
 </html>

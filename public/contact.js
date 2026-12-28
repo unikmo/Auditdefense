@@ -30,7 +30,7 @@
         sent.focus();
       })
       .catch(function (error) {
-        errorEl.textContent = error && error.message ? error.message : 'Your message could not be sent. Please try again or email hello@heaude.com.';
+        errorEl.textContent = error && error.message ? error.message : 'Your message could not be sent. Please try the contact form again.';
         errorEl.hidden = false;
         button.disabled = false;
         button.textContent = 'Send message';

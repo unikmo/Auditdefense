@@ -4,11 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f45a1f">
 <title>Contact Heaude | Audit-response workspace</title>
-<meta name="description" content="Questions about Heaude, your audit-response workspace or working with your attorney? Write to us.">
-<link rel="canonical" href="https://heaude.com/contact">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Heaude"><meta property="og:title" content="Contact Heaude"><meta property="og:description" content="Write to the Heaude team."><meta property="og:url" content="https://heaude.com/contact">
+<meta name="description" content="Questions about Heaude, your audit-response workspace or working with your attorney? Send a message through the contact form.">
+<link rel="canonical" href="/contact">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Heaude"><meta property="og:title" content="Contact Heaude"><meta property="og:description" content="Write to the Heaude team through the contact form."><meta property="og:url" content="https://heaude.com/contact">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Contact Heaude"><meta name="twitter:description" content="Write to the Heaude team through the contact form.">
 <link rel="stylesheet" href="/marketing.css">
 <link rel="stylesheet" href="/contact.css">
+<link rel="stylesheet" href="/legal.css">
 </head>
 <body class="marketing-body">
 <header class="m-nav">
@@ -21,7 +23,7 @@
     <div class="m-shell">
       <span class="m-kicker">CONTACT</span>
       <h1>Let us talk.</h1>
-      <p class="m-lead">Questions about Heaude, how the workspace is organised, or working with your attorney? Write to us.</p>
+      <p class="m-lead">Questions about Heaude, how the workspace is organised, or working with your attorney? Use the contact form. Inquiries are handled only through this form.</p>
       <div class="contact-grid">
         <div>
           <form id="contact-form" class="contact-form" method="post" action="/api/contact">
@@ -35,6 +37,7 @@
                 <option>Attorney or firm</option>
                 <option>Directory listing</option>
                 <option>My account</option>
+                <option>Enterprise / custom membership</option>
               </select>
             </label>
             <label>Message<textarea name="message" required minlength="2" maxlength="5000" rows="6"></textarea></label>
@@ -45,18 +48,18 @@
           </form>
           <div id="contact-sent" class="contact-sent" role="status" aria-live="polite" tabindex="-1" hidden>
             <h2>Thank you. Your message is with us.</h2>
-            <p>We will reply by email, usually within two working days. If you do not hear from us, check your spam folder or write to <a href="mailto:hello@heaude.com">hello@heaude.com</a>.</p>
+            <p>We will reply by email, usually within two working days. If you do not hear from us, check your spam folder and submit the contact form again if needed.</p>
           </div>
         </div>
         <div class="contact-side">
-          <div class="contact-card"><h3>Email</h3><p><a href="mailto:hello@heaude.com">hello@heaude.com</a></p><p style="margin-top:10px">For questions about the workspace, attorneys, the directory or your account.</p></div>
+          <div class="contact-card"><h3>Contact form</h3><p>All inquiries, including workspace, attorney, directory, billing and account questions, are received through this form.</p><p style="margin-top:10px">Heaude is operated by TSquare Ventures LLC. It is an audit-organization workspace, not a law firm and not legal advice.</p></div>
         </div>
       </div>
     </div>
   </section>
 </main>
 <footer class="m-footer">
-  <div class="m-shell m-footer-grid"><div><a class="m-brand" href="/"><span class="m-mark">⚖</span><span>Heaude<small>Audit-response workspace</small></span></a><small>Human review required · Not legal advice · Do not upload PHI until secure document storage is available.</small></div><nav><a href="/provider">Providers</a><a href="/attorney">Attorneys</a><a href="/attorneys">Directory</a><a href="/resources">Resources</a><a href="/contact">Contact</a><a href="/auth.html">Sign in</a><a href="/app">Sample case</a></nav></div>
+  <div class="m-shell m-footer-grid"><div><a class="m-brand" href="/"><span class="m-mark">⚖</span><span>Heaude<small>Audit-response workspace</small></span></a><small>Human review required · Not legal advice · Do not upload PHI until secure document storage is available.</small><small class="m-legal">© 2026 TSquare Ventures LLC, Wyoming LLC, filing ID 2026-002072750. Heaude is an audit-organization workspace, not a law firm and not legal advice. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></small></div><nav><a href="/provider">Providers</a><a href="/attorney">Attorneys</a><a href="/attorneys">Directory</a><a href="/resources">Resources</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/auth.html">Sign in</a><a href="/app">Sample case</a></nav></div>
 </footer>
 <script src="/contact.js"></script>
 </body>

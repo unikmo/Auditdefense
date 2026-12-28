@@ -25,35 +25,21 @@
     signUpMode.classList.toggle('active', creating);
     heading.textContent = creating ? 'Create account' : 'Sign in';
     subheading.textContent = creating
-      ? 'Create your Heaude account. A verification email will be sent automatically.'
+      ? 'Create your Heaude account to continue.'
       : 'Sign in to continue to your Heaude workspace.';
     submitBtn.textContent = creating ? 'Create account' : 'Sign in';
     password.autocomplete = creating ? 'new-password' : 'current-password';
   }
 
-  function friendly(error) {
-    const raw = error?.message || String(error);
-    if (raw.includes('auth/operation-not-allowed')) return 'Account creation is temporarily unavailable.';
-    if (raw.includes('auth/invalid-credential')) return 'The email or password is incorrect.';
-    if (raw.includes('auth/email-already-in-use')) return 'That test email already has an account.';
-    if (raw.includes('auth/weak-password')) return 'Use a stronger password of at least 6 characters.';
-    if (raw.includes('auth/invalid-email')) return 'Enter a valid email address.';
-    if (raw.includes('auth/network-request-failed')) return 'The account service could not be reached from this browser.';
-    return raw;
-  }
-
   function apiReady() {
-    return window.HeaudeFirebaseAPI && window.HeaudeFirebase?.status === 'sdk-initialized';
+    return window.HeaudeAPI && window.HeaudeAccount?.status === 'sdk-initialized';
   }
 
-  function renderFirebaseState(detail = window.HeaudeFirebase) {
+  function renderAccountState(detail = window.HeaudeAccount) {
     if (!detail) return;
     if (detail.status === 'sdk-initialized') {
-      if (detail.user) {
-        setStatus(`Signed in as ${detail.user.email || detail.user.uid}. Email verified: ${detail.user.emailVerified ? 'yes' : 'no'}.`, detail.user.emailVerified ? 'ok' : 'warn');
-      } else {
-        setStatus('Account service ready.', 'ok');
-      }
+      if (detail.user) setStatus(`Signed in as ${detail.user.email || detail.user.uid}.`, 'ok');
+      else setStatus('Account service ready.', 'ok');
     } else if (detail.status === 'initialization-error') {
       setStatus('The account service is temporarily unavailable. Please try again later.', 'error');
     } else {
@@ -61,8 +47,8 @@
     }
   }
 
-  document.addEventListener('auditdefend:firebase-status', event => renderFirebaseState(event.detail));
-  renderFirebaseState();
+  document.addEventListener('auditdefend:account-status', event => renderAccountState(event.detail));
+  renderAccountState();
 
   signInMode.addEventListener('click', () => setMode('signin'));
   signUpMode.addEventListener('click', () => setMode('signup'));
@@ -75,37 +61,23 @@
     }
     submitBtn.disabled = true;
     try {
-      if (mode === 'signup') {
-        const user = await window.HeaudeFirebaseAPI.signUp(email.value.trim(), password.value);
-        setStatus(`Account created for ${user.email}. Verification email sent.`, 'warn');
-        if (nextPath) setTimeout(() => { location.href = nextPath; }, 350);
-      } else {
-        const user = await window.HeaudeFirebaseAPI.signIn(email.value.trim(), password.value);
-        setStatus(`Signed in as ${user.email}. Email verified: ${user.emailVerified ? 'yes' : 'no'}.`, user.emailVerified ? 'ok' : 'warn');
-        if (nextPath) setTimeout(() => { location.href = nextPath; }, 350);
-      }
+      const user = mode === 'signup'
+        ? await window.HeaudeAPI.signUp(email.value.trim(), password.value)
+        : await window.HeaudeAPI.signIn(email.value.trim(), password.value);
+      setStatus(mode === 'signup' ? `Account created for ${user.email}.` : `Signed in as ${user.email}.`, 'ok');
+      if (nextPath) setTimeout(() => { location.href = nextPath; }, 350);
     } catch (error) {
-      setStatus(friendly(error), 'error');
+      setStatus(error.message || 'The email or password is incorrect.', 'error');
     } finally {
       submitBtn.disabled = false;
     }
   });
 
   resetBtn.addEventListener('click', async () => {
-    const address = email.value.trim();
-    if (!address) {
+    if (!email.value.trim()) {
       setStatus('Enter your account email first.', 'warn');
       return;
     }
-    if (!apiReady()) {
-      setStatus('The account service is not ready yet.', 'error');
-      return;
-    }
-    try {
-      await window.HeaudeFirebaseAPI.sendPasswordReset(address);
-      setStatus(`Password-reset email requested for ${address}.`, 'ok');
-    } catch (error) {
-      setStatus(friendly(error), 'error');
-    }
+    setStatus('If that account exists, use the contact form if you need help signing in.', 'ok');
   });
 })();

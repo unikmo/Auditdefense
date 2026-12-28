@@ -1,13 +1,18 @@
 User-agent: *
-Allow: /
+Disallow: /
+Allow: /$
+Allow: /provider
+Allow: /attorneys
+Allow: /resources
+Allow: /terms
+Allow: /privacy
+Allow: /contact
 Disallow: /app
-Disallow: /dashboard
+Disallow: /triage
 Disallow: /auth
-Disallow: /provider/onboarding
-Disallow: /provider-onboarding
 Disallow: /provider/workspace
-Disallow: /provider/demo
-Disallow: /attorney/demo
 Disallow: /attorney/workspace
+Disallow: /admin
+Disallow: /api
 
 Sitemap: https://heaude.com/sitemap.xml

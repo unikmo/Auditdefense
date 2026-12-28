@@ -9,10 +9,10 @@ The Evidence Verification preview therefore stores only redacted evidence refere
 ## Required before any PHI
 
 1. Execute an appropriate HIPAA/BAA review for every vendor handling ePHI.
-2. Verify Firebase/GCP project configuration, region choices, access controls and audit logging.
+2. Verify VPS access controls, SQLite file permissions, session secrets and audit logging.
 3. Enable authentication with MFA/role strategy appropriate to the deployment.
 4. Provision organization membership server-side; do not trust client-supplied `orgId`.
-5. Deploy and test deny-by-default Firestore and Storage rules with emulator/negative tests.
+5. Keep the SQLite database outside the web root and test deny-by-default authenticated access.
 6. Add malware/quarantine controls for uploaded files before files can enter the evidence workflow.
 7. Encrypt data in transit and at rest using approved platform controls; document key-management decisions.
 8. Establish retention/deletion policy and immutable evidence/provenance strategy.
@@ -21,12 +21,10 @@ The Evidence Verification preview therefore stores only redacted evidence refere
 
 ## Current rule posture
 
-- Unknown Firestore paths: denied.
-- Organization writes from client: denied.
-- Organization reads require a server-created `orgId` auth claim.
-- Storage: denied except owner-scoped **synthetic demo** PDF/CSV/JSON files with `synthetic=true` metadata.
+- Unauthenticated workspace writes: denied.
+- Session cookies: HttpOnly, SameSite=Lax, signed.
+- SQLite database: stored outside the web root.
 - Service-account private keys: prohibited from source control and browser code.
-- Cloud Function scaffold uses runtime/Application Default Credentials.
 
 ## Legal boundary
 

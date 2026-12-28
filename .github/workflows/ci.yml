@@ -15,16 +15,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
       - name: JavaScript syntax checks
-        run: |
-          npm run check
-          node --check functions/index.js
+        run: npm run check
       - name: Validate JSON configuration
         run: |
-          node -e "JSON.parse(require('fs').readFileSync('firebase.json','utf8'))"
-          node -e "JSON.parse(require('fs').readFileSync('firebase-project.json','utf8'))"
-          node -e "JSON.parse(require('fs').readFileSync('firestore.indexes.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('data/policy-sources.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('public/policy-status.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('data/policy-rules.json','utf8'))"
@@ -38,13 +35,9 @@ jobs:
           grep -q "Sample and redacted records only. Do not enter PHI." public/attorney-workspace.html
           grep -q "Unclaimed public-source profile" public/attorneys.js
           grep -q "I confirm the information entered here contains no PHI" public/provider-onboarding.html
-          grep -Eq "containsPhi[[:space:]]*==[[:space:]]*false" firestore.rules
-          grep -Eq "counselOnly[[:space:]]*==[[:space:]]*true" firestore.rules
-          grep -q "attorneyUids" firestore.rules
-          grep -q "providerOrganizations" firestore.rules
-          grep -q "providerCases" firestore.rules
-          grep -q "providerInvites" firestore.rules
-          grep -q "attorneyDirectoryClaims" firestore.rules
+          grep -q "CREATE TABLE IF NOT EXISTS users" lib/db.js
+          grep -q "CREATE TABLE IF NOT EXISTS memberships" lib/db.js
+          grep -q "CREATE TABLE IF NOT EXISTS stripe_webhook_events" lib/db.js
           grep -q "POLICY INTELLIGENCE" public/app.html
           grep -q "Open exact PDF page" public/policy-intelligence.js
           grep -q "POLICY_CONFLICT_CANDIDATE" public/policy-engine.js

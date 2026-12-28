@@ -1,0 +1,29 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^terms/?$ /terms.html [L]
+  RewriteRule ^privacy/?$ /privacy.html [L]
+  RewriteRule ^contact/?$ /contact.html [L]
+  RewriteRule ^triage/?$ /triage.html [L]
+  RewriteRule ^provider/?$ /provider.html [L]
+  RewriteRule ^attorneys/?$ /attorneys.html [L]
+  RewriteRule ^resources/?$ /resources.html [L]
+  RewriteRule ^app/?$ /app.html [L]
+  RewriteRule ^auth/?$ /auth.html [L]
+  RewriteRule ^provider/workspace/?$ /provider-workspace.html [L]
+  RewriteRule ^attorney/workspace/?$ /attorney-workspace.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(app|auth|triage|provider-workspace|attorney-workspace|provider-onboarding)\.html$">
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(app|dashboard|auth|triage|admin|api|provider/workspace|provider/demo|provider/onboarding|provider-onboarding|attorney/workspace|attorney/demo)" HEAUDE_PRIVATE=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive" env=HEAUDE_PRIVATE
+</IfModule>
