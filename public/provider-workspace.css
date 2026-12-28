@@ -52,3 +52,6 @@ button,input,select,textarea{font:inherit}
 @media(max-width:1150px){.pw-kpis{grid-template-columns:1fr 1fr}.pw-kpi{min-height:205px}}
 @media(max-width:950px){.pw-shell{grid-template-columns:1fr}.pw-sidebar{position:fixed;z-index:30;left:-280px;top:36px;width:248px;transition:.2s}.pw-sidebar.open{left:0}.pw-topbar>button{display:block}.pw-welcome{grid-template-columns:1fr}.pw-grid,.pw-doc-grid{grid-template-columns:1fr}.pw-span-2{grid-column:auto}}
 @media(max-width:620px){.pw-demo small{display:none}.pw-view{padding:22px 14px}.pw-topbar{padding:0 14px}.pw-welcome{padding:27px 22px}.pw-welcome h1,.pw-page-head h1{font-size:29px}.pw-kpis{grid-template-columns:1fr}.pw-kpi{min-height:190px}.pw-card-head,.pw-page-head{flex-direction:column}.pw-filters{align-items:stretch;flex-direction:column}.pw-filters>span{margin-left:0}.pw-missing-list article{grid-template-columns:1fr}.pw-access-flow{grid-template-columns:1fr}.pw-footer{margin:16px 14px 0;align-items:flex-start;flex-direction:column}.pw-footer nav{margin-left:0;flex-wrap:wrap}}
+
+/* The privacy confirmation is a proper checkbox, not a full-width text field. */
+.pw-file:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:8px}.pw-file input[type=checkbox]{width:auto;min-width:0;flex:none;margin-top:3px}

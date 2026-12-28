@@ -85,6 +85,7 @@
       if(el('multiplePayers'))el('multiplePayers').checked=v.multiplePayers;
       if(el('unstructuredData'))el('unstructuredData').checked=v.unstructuredData;
       form.querySelectorAll('input[name="issueCategory"]').forEach(x=>x.checked=x.value===v.issue);
+      // Payer type is not a payer name, and must not be substituted for it.
       return true;
     }catch(_){return false;}
   }

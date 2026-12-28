@@ -9,6 +9,7 @@ for (const file of htmlFiles) {
   const source = fs.readFileSync(path.join(publicDir, file), 'utf8');
   if (/hello@heaude\.com|mailto:/i.test(source)) throw new Error(`${file}: public mailto or hello@ address remains`);
   if (/\bSEPA\b|\bEstonia\b|OÜ|\bTallinn\b/i.test(source)) throw new Error(`${file}: European entity or SEPA reference remains`);
+  if (/\bBAA\b|Business Associate Agreement/i.test(source)) throw new Error(`${file}: BAA or PHI-hosting offer remains`);
 }
 
 const contact = fs.readFileSync(path.join(publicDir, 'contact.html'), 'utf8');
@@ -23,12 +24,16 @@ for (const [file, html] of [['terms.html', terms], ['privacy.html', privacy]]) {
   if (!html.includes('2026-002072750')) throw new Error(`${file}: missing Wyoming filing ID`);
   if (!/not a law firm/i.test(html) || !/not legal advice|does not provide legal advice/i.test(html)) throw new Error(`${file}: missing law-firm disclaimer`);
 }
-if (!/HIPAA/.test(privacy) || !/BAA/.test(privacy) || !/PHI/.test(privacy)) throw new Error('privacy missing HIPAA/PHI/BAA notice');
-if (!/HIPAA/.test(triage) || !/BAA/.test(triage) || !/PHI/.test(triage)) throw new Error('triage missing HIPAA/PHI/BAA notice');
+const statement = "Heaude manages the audit, not the patient records. Original clinical records remain in your practice's EHR; Heaude tracks stages, deadlines, financial exposure, and de-identified evidence references (e.g., REF-017). Do not enter patient identifiers or Protected Health Information (PHI).";
+if (!privacy.includes(statement)) throw new Error('privacy missing records-boundary statement');
+if (!terms.includes(statement)) throw new Error('terms missing records-boundary statement');
+if (!triage.includes(statement)) throw new Error('triage missing records-boundary statement');
 if (!/noindex, nofollow, noarchive/.test(triage)) throw new Error('triage missing robots meta');
 
 const index = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
 if (!index.includes('TSquare Ventures LLC')) throw new Error('footer missing legal entity');
+if (!index.includes(statement)) throw new Error('homepage missing records-boundary statement');
+if (/Do not upload PHI until secure document storage is available/.test(index)) throw new Error('homepage still has unfinished storage warning');
 
 const robots = fs.readFileSync(path.join(publicDir, 'robots.txt'), 'utf8');
 if (!robots.includes('Disallow: /')) throw new Error('robots.txt missing default disallow');

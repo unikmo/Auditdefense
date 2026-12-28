@@ -33,4 +33,4 @@ The UI falls back to local pilot storage if the Firestore database/rules are not
 - Provider case participant-list changes are restricted to the case creator/provider organization owner.
 - Provider invite records do not grant case access on their own.
 - Counsel email delivery and invite acceptance/grant automation are not connected yet.
-- Production PHI use remains prohibited until the separate security/BAA/legal/release gates pass.
+- Original clinical records remain in the practice EHR. Heaude tracks de-identified evidence references only. Do not enter patient identifiers or PHI.

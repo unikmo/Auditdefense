@@ -29,7 +29,15 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('data/policy-changes.json','utf8'))"
       - name: Assert redacted no-PHI pilot boundary
         run: |
-          grep -q "Do not upload PHI until secure document storage is available" public/index.html
+          ! grep -q "Do not upload PHI until secure document storage is available" public/index.html
+          grep -q "Heaude manages the audit, not the patient records" public/index.html
+          grep -q "Heaude manages the audit, not the patient records" public/triage.html
+          grep -q "Heaude manages the audit, not the patient records" public/terms.html
+          grep -q "Heaude manages the audit, not the patient records" public/privacy.html
+          grep -q "REF-017" public/app.html
+          grep -q "records stay in your existing authorized storage" public/triage.html
+          grep -q "Do not enter patient names" public/provider-onboarding.html
+          ! grep -R -n -E "Business Associate Agreement|\\bBAA\\b" public --include='*.html' --include='*.js' --include='*.txt'
           grep -q "Clarity and control after a payer audit" public/index.html
           grep -q "Stop spending legal hours reconstructing the audit" public/attorney.html
           grep -q "Sample and redacted records only. Do not enter PHI." public/attorney-workspace.html

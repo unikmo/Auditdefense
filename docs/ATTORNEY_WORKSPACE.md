@@ -26,7 +26,7 @@ Invitation records do not grant access on their own. Access requires a separate 
 - invitation email delivery
 - payment/Stripe checkout
 - PHI production authorization
-- HIPAA/BAA production controls
+- De-identified evidence-reference controls
 - deployed/verified Firestore attorney rules
 - PowerGM integration
 

@@ -13,4 +13,4 @@ Last updated: 2026-12-28
 
 ## Safety boundary
 
-Public pages, free triage, and the current redacted pilot are not authorized PHI channels. Do not upload patient identifiers or PHI before a Business Associate Agreement is executed.
+Heaude manages the audit, not the patient records. Original clinical records remain in the practice EHR. Public pages, free triage, and the workspace track de-identified evidence references only. Do not enter patient identifiers or PHI.
