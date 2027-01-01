@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
       text: `Name: ${name}\nReply address: ${email}\nTopic: ${topic}\n\n${message}`,
     });
   } catch {
-    console.error('contact-mail-failed');
+    console.error('contact-mail-failed', 'Contact');
   }
 
   notifyAdmin({
