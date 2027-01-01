@@ -11,6 +11,8 @@ const billing = require('./api/lib/billing.js');
 const contactHandler = require('./api/contact.js');
 const checkoutHandler = require('./api/checkout.js');
 const webhookHandler = require('./api/stripe-webhook.js');
+const { sendMail, fireAndForget } = require('./lib/mailer.js');
+const { notifyAdmin } = require('./lib/notify.js');
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -40,6 +42,7 @@ const ROUTES = {
   '/app': 'app.html',
   '/dashboard': 'app.html',
   '/auth': 'auth.html',
+  '/auth/verify': 'auth.html',
   '/sign-in': 'auth.html',
   '/admin': 'admin.html',
   '/healthcare-payer-audit-response': 'healthcare-payer-audit-response.html',
@@ -65,6 +68,7 @@ const MIME = {
 };
 
 const adminAttempts = new Map();
+const resendAttempts = new Map();
 
 function isPrivatePath(urlPath) {
   return /^\/(app|admin|workspace|triage|auth|sign-in|api)(\/|$)/.test(urlPath)
@@ -138,6 +142,47 @@ function adminRateLimited(ip) {
   return row.count > 20;
 }
 
+function resendRateLimited(key) {
+  const now = Date.now();
+  const row = resendAttempts.get(key) || { count: 0, reset: now + 15 * 60 * 1000 };
+  if (now > row.reset) {
+    row.count = 0;
+    row.reset = now + 15 * 60 * 1000;
+  }
+  row.count += 1;
+  resendAttempts.set(key, row);
+  return row.count > 5;
+}
+
+function siteUrl() {
+  return String(process.env.PUBLIC_SITE_URL || 'https://heaude.com').replace(/\/$/, '');
+}
+
+function sendVerificationEmail(user, issued) {
+  const link = `${siteUrl()}/auth/verify?token=${encodeURIComponent(issued.token)}`;
+  fireAndForget(
+    () => sendMail({
+      to: user.email,
+      subject: 'Verify your Heaude account',
+      text: `Verify your Heaude account.\n\nOpen this link: ${link}\n\nOr enter this 6-digit code: ${issued.code}\n\nThis code expires in 24 hours. Do not enter patient identifiers or PHI.`,
+    }),
+    'Verification',
+  );
+}
+
+function requireVerifiedUser(req, res) {
+  const user = session.userFromRequest(req);
+  if (!user) {
+    sendJson(res, 401, { error: 'Authentication required.' });
+    return null;
+  }
+  if (!session.isActive(user)) {
+    sendJson(res, 403, { error: 'Verify your email before continuing.' });
+    return null;
+  }
+  return user;
+}
+
 function checkBasicAdmin(req) {
   const header = req.headers.authorization || '';
   if (!header.startsWith('Basic ')) return false;
@@ -206,21 +251,53 @@ async function handleAuth(req, res, urlPath, body) {
     const email = String(body?.email || '').trim().toLowerCase();
     const password = String(body?.password || '');
     const role = body?.role === 'attorney' ? 'attorney' : 'provider';
+    const name = String(body?.name || '').trim();
     if (!email || password.length < 6) return sendJson(res, 400, { error: 'Enter a valid email and a password of at least 6 characters.' });
     if (session.getUserByEmail(email)) return sendJson(res, 409, { error: 'That email already has an account. Switch to Sign in.' });
-    const user = session.createUser({ email, password, role });
-    const token = session.createSession(user.id);
-    res.setHeader('Set-Cookie', session.cookieHeader(token, { secure }));
-    return sendJson(res, 200, { user: session.publicUser(user) });
+    const user = session.createUser({ email, password, role, status: 'pending' });
+    const issued = session.issueVerification(user.id);
+    sendVerificationEmail(user, issued);
+    notifyAdmin({
+      eventType: 'Registration',
+      name: name || email.split('@')[0],
+      email,
+      details: `Role: ${role}. Account status: pending verification.`,
+      action: 'Pending account created; verification email queued.',
+    });
+    return sendJson(res, 200, { pending: true, email, user: session.publicUser({ ...user, status: 'pending' }) });
   }
   if (urlPath === '/api/auth/signin' && req.method === 'POST') {
     const found = session.getUserByEmail(body?.email);
     if (!found || !session.verifyPassword(body?.password || '', found.password_hash)) {
       return sendJson(res, 401, { error: 'The email or password is incorrect.' });
     }
+    if (!session.isActive(found)) {
+      return sendJson(res, 403, { error: 'Verify your email before signing in.', pending: true, email: found.email });
+    }
     const token = session.createSession(found.id);
     res.setHeader('Set-Cookie', session.cookieHeader(token, { secure }));
     return sendJson(res, 200, { user: session.publicUser(found) });
+  }
+  if (urlPath === '/api/auth/verify' && req.method === 'POST') {
+    const token = String(body?.token || '').trim();
+    const email = String(body?.email || '').trim().toLowerCase();
+    const code = String(body?.code || '').trim();
+    const verified = token ? session.verifyByToken(token) : session.verifyByCode(email, code);
+    if (!verified) return sendJson(res, 400, { error: 'The verification link or code is invalid or expired.' });
+    const sessionToken = session.createSession(verified.id);
+    res.setHeader('Set-Cookie', session.cookieHeader(sessionToken, { secure }));
+    return sendJson(res, 200, { user: session.publicUser(verified) });
+  }
+  if (urlPath === '/api/auth/resend' && req.method === 'POST') {
+    const ip = clientIp(req);
+    const email = String(body?.email || '').trim().toLowerCase();
+    if (resendRateLimited(`${ip}:${email || 'none'}`)) return sendJson(res, 429, { error: 'Too many verification requests.' });
+    const found = email ? session.getUserByEmail(email) : null;
+    if (found && !session.isActive(found)) {
+      const issued = session.issueVerification(found.id);
+      sendVerificationEmail(found, issued);
+    }
+    return sendJson(res, 200, { ok: true });
   }
   if (urlPath === '/api/auth/signout' && req.method === 'POST') {
     const cookies = session.parseCookies(req.headers.cookie);
@@ -240,8 +317,8 @@ function parseRecord(row) {
 }
 
 async function handleStore(req, res, urlPath, body) {
-  const user = session.userFromRequest(req);
-  if (!user) return sendJson(res, 401, { error: 'Authentication required.' });
+  const user = requireVerifiedUser(req, res);
+  if (!user) return;
   const match = urlPath.match(/^\/api\/store\/([a-zA-Z0-9_-]+)(?:\/([a-zA-Z0-9._-]+))?$/);
   if (!match) return false;
   const collection = match[1];
@@ -288,6 +365,8 @@ async function handleApi(req, res, urlPath, raw) {
 
   if (urlPath === '/api/contact') return contactHandler(req, wrapRes(res));
   if (urlPath === '/api/checkout') {
+    const user = session.userFromRequest(req);
+    if (user && !session.isActive(user)) return sendJson(res, 403, { error: 'Verify your email before checkout.' });
     req.membershipLookup = membershipForUser;
     return checkoutHandler(req, wrapRes(res));
   }
@@ -336,6 +415,13 @@ async function handleApi(req, res, urlPath, raw) {
       JSON.stringify({ exposure: body?.exposure ?? null, auditKnownAt: body?.auditKnownAt || null }),
       nowIso(),
     );
+    notifyAdmin({
+      eventType: body?.lead ? 'Lead' : 'Triage',
+      name: user?.email ? user.email.split('@')[0] : 'Triage visitor',
+      email: user?.email || 'unknown',
+      details: `Exposure: ${body?.exposure ?? 'unknown'}; audit known: ${body?.auditKnownAt || 'unknown'}; known audit: ${body?.knownAudit ? 'yes' : 'no'}.`,
+      action: `Triage case ${id} stored.`,
+    });
     return sendJson(res, 200, { id });
   }
   if (urlPath === '/api/admin/review' && req.method === 'GET') {
@@ -385,6 +471,23 @@ export function createServer() {
       if (urlPath.startsWith('/api/')) {
         const raw = await readBody(req);
         await handleApi(req, res, urlPath, raw);
+        return;
+      }
+      if (urlPath === '/auth/verify' && req.method === 'GET') {
+        const token = new URL(req.url || '/', 'http://127.0.0.1').searchParams.get('token') || '';
+        const verified = token ? session.verifyByToken(token) : null;
+        if (verified) {
+          const secure = String(req.headers['x-forwarded-proto'] || '').includes('https') || String(process.env.PUBLIC_SITE_URL || '').startsWith('https://');
+          const sessionToken = session.createSession(verified.id);
+          res.statusCode = 302;
+          res.setHeader('Set-Cookie', session.cookieHeader(sessionToken, { secure }));
+          res.setHeader('Location', '/auth?verified=1');
+          res.end();
+          return;
+        }
+        res.statusCode = 302;
+        res.setHeader('Location', '/auth?verify=failed');
+        res.end();
         return;
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') {

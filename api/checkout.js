@@ -42,6 +42,7 @@ module.exports = async function handler(req, res) {
   const origin = siteUrl(req);
   const payments = checkoutPaymentSettings();
   const user = currentUser(req);
+  if (user && !user.emailVerified) return res.status(403).json({ error: 'Verify your email before checkout.' });
 
   try {
     if (kind === 'subscription') {

@@ -7,7 +7,12 @@
   async function api(path, options = {}) {
     const response = await fetch(path, { credentials: 'include', headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, ...options });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'Request failed.');
+    if (!response.ok) {
+      const error = new Error(data.error || 'Request failed.');
+      error.pending = Boolean(data.pending);
+      error.email = data.email || '';
+      throw error;
+    }
     return data;
   }
   function cleanId(v, l = 'id') {
@@ -47,9 +52,18 @@
   const apiSurface = {
     async signUp(email, password) {
       const data = await api('/api/auth/signup', { method: 'POST', body: JSON.stringify({ email, password }) });
+      state.user = data.pending ? null : data.user;
+      emit();
+      return data.pending ? data : data.user;
+    },
+    async verifyEmail(payload) {
+      const data = await api('/api/auth/verify', { method: 'POST', body: JSON.stringify(payload) });
       state.user = data.user;
       emit();
       return data.user;
+    },
+    async resendVerification(email) {
+      return api('/api/auth/resend', { method: 'POST', body: JSON.stringify({ email }) });
     },
     async signIn(email, password) {
       const data = await api('/api/auth/signin', { method: 'POST', body: JSON.stringify({ email, password }) });
