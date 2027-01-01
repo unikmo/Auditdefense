@@ -12,8 +12,10 @@ process.env.ADMIN_PASSWORD = 'admin-pass-1';
 process.env.SESSION_SECRET = 'test-session-secret';
 process.env.PUBLIC_SITE_URL = 'http://127.0.0.1';
 process.env.MAIL_TRANSPORT = 'mock';
+process.env.MAIL_RETRY_BACKOFF_MS = '0,0,0';
 process.env.ADMIN_NOTIFY_EMAIL = 'admin-notify@heaude.test';
 process.env.MAIL_FROM = 'Heaude <noreply@heaude.com>';
+process.env.CONTACT_TO_EMAIL = 'inbox@heaude.test';
 
 const mailer = require('../lib/mailer.js');
 const { notifyAdmin, alertSubject } = require('../lib/notify.js');
@@ -37,7 +39,7 @@ async function req(urlPath, options = {}) {
 
 async function waitFor(predicate, label) {
   const start = Date.now();
-  while (Date.now() - start < 1500) {
+  while (Date.now() - start < 4000) {
     const hit = mailer.getSentMail().find(predicate);
     if (hit) return hit;
     await new Promise((resolve) => setTimeout(resolve, 15));
@@ -170,6 +172,32 @@ const webhook = require('../api/stripe-webhook.js');
 assert.equal(webhook.paidCheckout({ type: 'checkout.session.completed', data: { object: { payment_status: 'paid', id: 'cs_1' } } }).id, 'cs_1');
 assert.equal(webhook.paidCheckout({ type: 'checkout.session.completed', data: { object: { payment_status: 'unpaid' } } }), null);
 assert.ok(webhook.paidCheckout({ type: 'checkout.session.async_payment_succeeded', data: { object: { id: 'cs_ach' } } }));
+
+mailer.resetMailer();
+mailer.setMockPolicy({ failConcurrent: true, failFirstAttempt: true });
+const rapidSignup = req('/api/auth/signup', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Origin: base },
+  body: JSON.stringify({ email: 'queue.user@example.com', password: 'secret1', name: 'Queue User' }),
+});
+const rapidContact = req('/api/contact', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Origin: base },
+  body: JSON.stringify({ name: 'Queue Contact', email: 'queue.contact@example.com', topic: 'General', message: 'Need a callback.' }),
+});
+const [signupResult, contactResult] = await Promise.all([rapidSignup, rapidContact]);
+assert.equal(signupResult.response.status, 200);
+assert.equal(contactResult.response.status, 200);
+assert.equal(contactResult.json.ok, true);
+
+await waitFor((row) => row.to === 'queue.user@example.com' && /verify\?token=/.test(row.text), 'queued verification');
+await waitFor((row) => row.subject === '[Heaude] New Registration: Queue User (queue.user@example.com)', 'queued registration alert');
+await waitFor((row) => row.to === 'inbox@heaude.test' && /Heaude enquiry:/.test(row.subject), 'queued contact inquiry');
+await waitFor((row) => row.subject === '[Heaude] New Contact: Queue Contact (queue.contact@example.com)', 'queued contact alert');
+const stats = mailer.getMockStats();
+assert.equal(stats.maxInFlight, 1, 'SMTP sends must be serialized');
+assert.ok(Object.keys(stats.attempts).length >= 3, 'verification, registration alert and contact inquiry must send');
+assert.ok(Object.values(stats.attempts).every((count) => count >= 2), 'first-attempt failures must retry');
 
 await new Promise((resolve) => server.close(resolve));
 closeDb();
