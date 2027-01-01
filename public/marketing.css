@@ -227,6 +227,7 @@ a{color:inherit}
 .m-provider-hero h1{font-family:Georgia,"Times New Roman",Times,serif;font-size:clamp(40px,4.6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 20px;max-width:720px;color:var(--hero-headline);font-weight:700}
 .m-provider-hero .m-lead{font-size:17px;line-height:1.66;color:var(--hero-body);max-width:650px;margin:0}
 .m-provider-hero .m-actions{margin-top:28px}
+.m-provider-hero .hero-proof{margin:10px 0 0;max-width:100%;font-size:13px;line-height:1.45;color:#5C524C;white-space:normal}
 .m-provider-hero .m-btn.primary{background:var(--hero-cta);color:var(--hero-cta-text);box-shadow:0 12px 28px rgba(224,90,43,.22)}
 .m-provider-hero .m-btn.primary:hover{background:var(--hero-cta-hover)}
 .m-provider-hero .m-btn.primary:focus-visible{background:var(--hero-cta-hover);outline:3px solid var(--hero-cta-hover);outline-offset:3px}
