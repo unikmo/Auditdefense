@@ -11,6 +11,7 @@ process.env.ADMIN_USER = 'admin@heaude.test';
 process.env.ADMIN_PASSWORD = 'admin-pass-1';
 process.env.SESSION_SECRET = 'test-session-secret';
 process.env.PUBLIC_SITE_URL = 'http://127.0.0.1';
+process.env.MAIL_TRANSPORT = 'mock';
 
 const { createServer } = await import('../server.mjs');
 const { getDb, closeDb } = require('../lib/db.js');
@@ -55,11 +56,34 @@ const signup = await req('/api/auth/signup', {
   body: JSON.stringify({ email: 'provider@example.com', password: 'secret1' }),
 });
 assert.equal(signup.response.status, 200);
-const cookie = signup.response.headers.get('set-cookie');
+assert.equal(signup.json.pending, true);
+
+const blocked = await req('/api/auth/signin', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'provider@example.com', password: 'secret1' }),
+});
+assert.equal(blocked.response.status, 403);
+
+const mailer = require('../lib/mailer.js');
+let verifyMail = null;
+for (let i = 0; i < 50 && !verifyMail; i += 1) {
+  verifyMail = mailer.getSentMail().find((row) => row.to === 'provider@example.com');
+  if (!verifyMail) await new Promise((resolve) => setTimeout(resolve, 20));
+}
+assert.ok(verifyMail);
+const code = verifyMail.text.match(/\b(\d{6})\b/)[1];
+const verified = await req('/api/auth/verify', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'provider@example.com', code }),
+});
+assert.equal(verified.response.status, 200);
+const cookie = verified.response.headers.get('set-cookie');
 assert.match(cookie, /HttpOnly/i);
 assert.match(cookie, /SameSite=Lax/i);
 
-const userId = signup.json.user.uid;
+const userId = verified.json.user.uid;
 const started = new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString();
 getDb().prepare('INSERT INTO memberships (user_id, plan, status, started_at, stripe_customer_id, stripe_subscription_id, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)').run(
   userId, 'solo', 'active', started, 'cus_test', 'sub_test', new Date().toISOString(),
